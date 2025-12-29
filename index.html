@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kisi-Kisi dan Kartu Soal - KMA 1503/2025</title>
+    <meta name="description" content="Aplikasi profesional untuk penyusunan Kisi-kisi, Kartu Soal, dan Naskah Soal Madrasah otomatis berdasarkan KMA 1503 Tahun 2025.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            
+            body { background: white !important; padding: 0 !important; margin: 0 !important; color: black !important; }
+            main { padding: 0 !important; max-width: 100% !important; margin: 0 !important; width: 100% !important; }
+            
+            .shadow-2xl, .shadow-xl, .shadow-sm, .shadow-lg, .shadow-md { box-shadow: none !important; }
+            .rounded-[3rem], .rounded-[2.5rem], .rounded-3xl, .rounded-2xl { border-radius: 0 !important; border: 1px solid #000 !important; }
+            
+            .bg-slate-50, .bg-emerald-50, .bg-emerald-800, .bg-emerald-900, .bg-slate-900, .bg-emerald-950 { background: transparent !important; color: black !important; }
+            .text-white, .text-emerald-50, .text-emerald-200, .text-emerald-400, .text-slate-300 { color: black !important; }
+            
+            table { width: 100% !important; border-collapse: collapse !important; border: 1.5pt solid black !important; table-layout: fixed; }
+            th, td { border: 1pt solid black !important; padding: 8px !important; color: black !important; vertical-align: top; overflow: visible !important; }
+            
+            select, input, textarea { display: none !important; visibility: hidden !important; }
+            .print-text { display: block !important; visibility: visible !important; }
+            
+            .grid { display: grid !important; }
+            .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .gap-4 { gap: 1rem !important; }
+            .flex { display: flex !important; }
+            
+            .break-inside-avoid { break-inside: avoid !important; page-break-inside: avoid !important; }
+            
+            @page { 
+                margin: 1.5cm; 
+                size: A4;
+            }
+        }
+
+        .print-only { display: none; }
+        .print-text { display: none; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .modal-overlay {
+            backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        /* Identity Colon Alignment */
+        .identity-grid {
+            display: grid;
+            grid-template-columns: 140px 10px 1fr;
+            gap: 2px;
+            align-items: start;
+            margin-bottom: 2px;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+</body>
+</html>
